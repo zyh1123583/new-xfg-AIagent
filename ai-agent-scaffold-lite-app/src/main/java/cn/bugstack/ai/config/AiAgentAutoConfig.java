@@ -15,6 +15,7 @@ import java.util.ArrayList;
 @Configuration
 @EnableConfigurationProperties(AiAgentAutoConfigProperties.class)
 public class AiAgentAutoConfig implements ApplicationListener<ApplicationReadyEvent> {
+//AiAgentAutoConfig是一个监听器，当SpringBoot启动完成后，会触发该监听器的onApplicationEvent方法。
 
     @Resource
     private AiAgentAutoConfigProperties aiAgentAutoConfigProperties;

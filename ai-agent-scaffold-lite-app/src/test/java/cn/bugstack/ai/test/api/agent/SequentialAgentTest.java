@@ -51,16 +51,20 @@ public class SequentialAgentTest {
                         .subAgents(codeWriterAgent(chatModel), codeReviewerAgent(chatModel), codeRefactorerAgent(chatModel))
                         .build();
 
-        // Create an InMemoryRunner
+        // Create an InMemoryRunner  //创建一个Agent的运行器
         InMemoryRunner runner = new InMemoryRunner(codePipelineAgent, APP_NAME);
         // InMemoryRunner automatically creates a session service. Create a session using the service
+        //创建一次会话
         Session session = runner.sessionService().createSession(APP_NAME, USER_ID).blockingGet();
+        //构造用户消息
         Content userMessage = Content.fromParts(Part.fromText("Write a Java function to calculate the factorial of a number."));
 
         // Run the agent
+        //运行agent，事件流进行接收
         Flowable<Event> eventStream = runner.runAsync(USER_ID, session.id(), userMessage);
 
         // Stream event response
+        //遍历事件流
         eventStream.blockingForEach(
                 event -> {
                     if (event.finalResponse()) {
