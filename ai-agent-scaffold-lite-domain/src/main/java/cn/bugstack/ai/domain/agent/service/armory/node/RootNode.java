@@ -23,12 +23,14 @@ public class RootNode extends AbstractArmorySupport {
     @Resource
     private AiApiNode aiApiNode;
 
+    //doApply(...) 负责当前节点干什么
     @Override
     protected AiAgentRegisterVO doApply(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
 
         // 路由到下一个节点
         return router(requestParameter, dynamicContext);
     }
+    //get(...)     负责当前节点执行完后去哪里
 
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
