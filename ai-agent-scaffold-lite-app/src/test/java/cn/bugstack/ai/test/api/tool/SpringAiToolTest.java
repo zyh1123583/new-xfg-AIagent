@@ -26,16 +26,14 @@ public class SpringAiToolTest {
 
     public static void main(String[] args) {
         OpenAiApi openAiApi = OpenAiApi.builder()
-                .baseUrl("https://apis.itedus.cn")
-                .apiKey("sk-efen7WX8Q8vGvBps3f7c9a34578d41BbBc508dC5Df33A9Fb")
-                .completionsPath("v1/chat/completions")
-                .embeddingsPath("v1/embeddings")
+                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                .apiKey("sk-a0f7e30c6e654bb0a170f4a6e8019eb1")
                 .build();
 
         ChatModel chatModel = OpenAiChatModel.builder()
                 .openAiApi(openAiApi)
                 .defaultOptions(OpenAiChatOptions.builder()
-                        .model("gpt-4.1")
+                        .model("qwen3.7-max")
                         .toolCallbacks(SyncMcpToolCallbackProvider.builder()
                                 .mcpClients(sseMcpClient()).build()
                                 .getToolCallbacks())
@@ -55,10 +53,13 @@ public class SpringAiToolTest {
 
         // 自己申请 api_key
         HttpClientSseClientTransport sseClientTransport = HttpClientSseClientTransport.builder("http://appbuilder.baidu.com")
-                .sseEndpoint("/v2/ai_search/mcp/sse?api_key=bce-v3/ALTAK-JFZXXLpfxhAutDQvJ32Ei/4492c1879b8c2f0df4612ef5b4a52df1c1fba9f7")
+                .sseEndpoint("/v2/ai_search/mcp/sse?bce-v3/ALTAK-tQMaQJcMw9mhQmXfprk4o/c2d77d78d83d78ec4017eee3bd75b59d7674ac67")
                 .build();
 
-        McpSyncClient mcpSyncClient = McpClient.sync(sseClientTransport).requestTimeout(Duration.ofMinutes(360)).build();
+        McpSyncClient mcpSyncClient = McpClient
+                .sync(sseClientTransport)
+                .requestTimeout(Duration.ofMinutes(360))
+                .build();
         var init_sse = mcpSyncClient.initialize();
         log.info("Tool SSE MCP Initialized {}", init_sse);
 
@@ -67,9 +68,8 @@ public class SpringAiToolTest {
 
     @Test
     public void test_url() throws MalformedURLException {
-        String fullUrl = "http://appbuilder.baidu.com/v2/ai_search/mcp/sse?api_key=bce-v3/ALTAK-JFZXXLpfxhAutDQvJ32Ei/4492c1879b8c2f0df4612ef5b4a52df1c1fba9f7";
+        String fullUrl = "http://appbuilder.baidu.com";
 
-        fullUrl = "http://127.0.0.1:9999/sse?apiKey=xxxx";
 
         URL url = new URL(fullUrl);
 
