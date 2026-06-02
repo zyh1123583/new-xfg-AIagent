@@ -7,6 +7,10 @@ import cn.bugstack.ai.domain.agent.model.valobj.enums.AgentTypeEnum;
 import cn.bugstack.ai.domain.agent.service.armory.AbstractArmorySupport;
 import cn.bugstack.ai.domain.agent.service.armory.factory.DefaultArmoryFactory;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
+import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.LoopAgent;
+import com.google.adk.agents.ParallelAgent;
+import com.google.adk.agents.SequentialAgent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -16,8 +20,25 @@ import java.util.List;
 @Service("parallelAgentNode")
 public class ParallelAgentNode extends AbstractArmorySupport {
     @Override
-    protected AiAgentRegisterVO doApply(ArmoryCommandEntity armoryCommandEntity, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
-        return null;
+    protected AiAgentRegisterVO doApply(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
+        log.info("Ai Agent 装配操作 - ParallelAgentNode");
+
+        List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = dynamicContext.getAgentWorkflows();
+        AiAgentConfigTableVO.Module.AgentWorkflow agentWorkflow = agentWorkflows.remove(0);
+
+        //同样通过agent名获得agent
+        List<BaseAgent> subAgents = dynamicContext.queryAgentList(agentWorkflow.getSubAgents());
+
+        ParallelAgent parallelAgent =
+                ParallelAgent.builder()
+                        .name(agentWorkflow.getName())
+                        .subAgents(subAgents)
+                        .description(agentWorkflow.getDescription())
+                        .build();
+
+        dynamicContext.getAgentGroup().put(agentWorkflow.getName(), parallelAgent);
+
+        return router(requestParameter, dynamicContext);
     }
 
     @Override
