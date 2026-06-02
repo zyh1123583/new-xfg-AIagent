@@ -6,6 +6,7 @@ import cn.bugstack.ai.domain.agent.model.valobj.AiAgentRegisterVO;
 import cn.bugstack.ai.domain.agent.service.armory.node.RootNode;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
 import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.SequentialAgent;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -52,6 +53,11 @@ public class DefaultArmoryFactory {
          */
         private ChatModel chatModel;
 
+        /**
+         *暂时设置sequentialAgent为工作流
+         */
+
+        private SequentialAgent sequentialAgent;
         /**
          * 智能体配置组
          */
