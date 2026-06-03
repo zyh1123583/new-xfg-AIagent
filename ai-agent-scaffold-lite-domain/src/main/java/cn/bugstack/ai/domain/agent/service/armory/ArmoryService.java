@@ -22,11 +22,14 @@ public class ArmoryService implements IArmoryService {
     @Override
     public void acceptArmoryAgents(List<AiAgentConfigTableVO> tables) throws Exception {
         for (AiAgentConfigTableVO table : tables) {
+            //装配工厂获得规则树入口
             StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> handler = defaultArmoryFactory.armoryStrategyHandler();
             handler.apply(
+                    //保存原始配置表
                     ArmoryCommandEntity.builder()
                             .aiAgentConfigTableVO(table)
                             .build(),
+                    //装配上下文
                     new DefaultArmoryFactory.DynamicContext());
         }
     }

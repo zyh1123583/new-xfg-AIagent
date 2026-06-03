@@ -10,22 +10,17 @@ ai:
             agent-desc: 一个测试的智能体
           module:
             ai-api:
-              base-url: https://apis.itedus.cn
-              api-key: sk-Sp2jx3yeq7x7HJ663bDc9bF0D34b4f609f833840271519B1
-              completions-path: v1/chat/completions
-              embeddings-path: v1/embeddings
+              base-url: https://dashscope.aliyuncs.com/compatible-mode
+              api-key: sk-c982b6eb7ef249ed967fe294a8fae6c2
+#              completions-path: v1/chat/completions
+#              embeddings-path: v1/embeddings
             chat-model:
-              model: gpt-4.1
+              model: qwen3.7-max
               tool-mcp-list:
                 - sse:
                     name: baidu-search
                     base-uri: http://appbuilder.baidu.com/v2/ai_search/mcp/
-                    sse-endpoint: sse?api_key=bce-v3/ALTAK-3zODLb9qHozIftQlGwez5/2696e92781f5bf1ba1870e2958f239fd6dc822a4
-                    request-timeout: 5000
-                - sse:
-                    name: baidu-map
-                    base-uri: https://mcp.map.baidu.com/
-                    sse-endpoint: sse?ak=tV0NsP4Gmj8IL7mhvyjVZ7c6
+                    sse-endpoint: sse?api_key=bce-v3/ALTAK-tKRnx5x5fT8Qld2PGjOly/218aef444054d089f7d14ca3540bbc2b9017084d
                     request-timeout: 5000
             agents:
               - name: CodeWriterAgent

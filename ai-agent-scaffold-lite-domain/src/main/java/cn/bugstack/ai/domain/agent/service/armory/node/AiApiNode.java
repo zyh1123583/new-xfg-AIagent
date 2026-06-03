@@ -15,6 +15,7 @@ import javax.annotation.Resource;
 
 @Slf4j
 @Service
+//AiApi节点装配
 public class AiApiNode extends AbstractArmorySupport {
 
     @Resource
@@ -30,8 +31,8 @@ public class AiApiNode extends AbstractArmorySupport {
         OpenAiApi openAiApi = OpenAiApi.builder()
                 .baseUrl(aiApiConfig.getBaseUrl())
                 .apiKey(aiApiConfig.getApiKey())
-                .completionsPath(StringUtils.isNotBlank(aiApiConfig.getCompletionsPath()) ? aiApiConfig.getCompletionsPath() : "v1/chat/completions")
-                .embeddingsPath(StringUtils.isNotBlank(aiApiConfig.getEmbeddingsPath()) ? aiApiConfig.getEmbeddingsPath() : "v1/embeddings")
+//                .completionsPath(StringUtils.isNotBlank(aiApiConfig.getCompletionsPath()) ? aiApiConfig.getCompletionsPath() : "v1/chat/completions")
+//                .embeddingsPath(StringUtils.isNotBlank(aiApiConfig.getEmbeddingsPath()) ? aiApiConfig.getEmbeddingsPath() : "v1/embeddings")
                 .build();
 
         dynamicContext.setOpenAiApi(openAiApi);
@@ -39,6 +40,7 @@ public class AiApiNode extends AbstractArmorySupport {
         return router(requestParameter, dynamicContext);
     }
 
+    //路由到chatModelNode
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
         return chatModelNode;

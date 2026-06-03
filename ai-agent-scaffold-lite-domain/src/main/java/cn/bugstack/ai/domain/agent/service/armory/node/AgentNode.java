@@ -17,6 +17,7 @@ import java.util.List;
 
 @Slf4j
 @Service
+//配置好大模型后，装配到不同功能的agent 以Name：llmAgent的形式进行配置到上下文
 public class AgentNode extends AbstractArmorySupport {
 
     @Resource
@@ -45,6 +46,7 @@ public class AgentNode extends AbstractArmorySupport {
         return router(requestParameter, dynamicContext);
     }
 
+    //路由到工作流的装配
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
         return AgentWorkflowNode;

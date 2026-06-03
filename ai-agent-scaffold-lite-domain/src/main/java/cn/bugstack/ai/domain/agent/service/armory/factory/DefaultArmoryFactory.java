@@ -30,6 +30,7 @@ public class DefaultArmoryFactory {
     @Resource
     private RootNode rootNode;
 
+    //装配工厂，规则树入口根节点
     public StrategyHandler<ArmoryCommandEntity, DynamicContext, AiAgentRegisterVO> armoryStrategyHandler() {
         return rootNode;
     }

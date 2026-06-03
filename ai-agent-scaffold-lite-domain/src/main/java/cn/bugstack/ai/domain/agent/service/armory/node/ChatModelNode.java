@@ -31,6 +31,7 @@ import java.util.List;
 
 @Slf4j
 @Service
+//装配chatModel 配置MCP工具客户端
 public class ChatModelNode extends AbstractArmorySupport {
 
     @Resource
@@ -73,6 +74,7 @@ public class ChatModelNode extends AbstractArmorySupport {
         return router(requestParameter, dynamicContext);
     }
 
+    //路由到agentNode
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
         return agentNode;

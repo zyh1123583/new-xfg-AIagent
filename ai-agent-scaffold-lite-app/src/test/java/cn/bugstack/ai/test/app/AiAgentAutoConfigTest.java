@@ -1,0 +1,50 @@
+package cn.bugstack.ai.test.app;
+
+import cn.bugstack.ai.domain.agent.model.valobj.AiAgentRegisterVO;
+import com.google.adk.events.Event;
+import com.google.adk.runner.InMemoryRunner;
+import com.google.adk.sessions.Session;
+import com.google.genai.types.Content;
+import com.google.genai.types.Part;
+import io.reactivex.rxjava3.core.Flowable;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+
+@Slf4j
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class AiAgentAutoConfigTest {
+
+    @Resource
+    private ApplicationContext applicationContext;
+
+    @Test
+    public void test_Agent() throws InterruptedException {
+        AiAgentRegisterVO aiAgentRegisterVO = applicationContext.getBean("100001", AiAgentRegisterVO.class);
+        String appName = aiAgentRegisterVO.getAppName();
+        InMemoryRunner runner = aiAgentRegisterVO.getRunner();
+        //创建会话
+        Session session = runner.sessionService()
+                .createSession(appName, "xiaofuge")
+                .blockingGet();//阻塞等待会话创建完成
+
+        Content content = Content.fromParts(Part.fromText("你现在有哪些MCP工具可以使用"));
+        //执行智能体
+        Flowable<Event> events = runner.runAsync("xiaofuge", session.id(), content);
+
+        List<String> outputs = new ArrayList<>();
+        events.blockingForEach(event -> outputs.add(event.stringifyContent()));
+
+        log.info("输出结果：{}", outputs);
+        new CountDownLatch(1).await();
+    }
+}

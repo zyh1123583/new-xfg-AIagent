@@ -18,6 +18,7 @@ import javax.annotation.Resource;
  */
 @Slf4j
 @Service
+//规则树入口
 public class RootNode extends AbstractArmorySupport {
 
     @Resource

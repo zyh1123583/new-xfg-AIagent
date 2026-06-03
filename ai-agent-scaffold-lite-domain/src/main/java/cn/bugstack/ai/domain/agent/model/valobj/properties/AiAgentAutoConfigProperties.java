@@ -15,6 +15,7 @@ public class AiAgentAutoConfigProperties {
      */
     private boolean enabled = false;
 
+    //绑定test-agent.yml配置
     private Map<String, AiAgentConfigTableVO> tables;
 
 }
