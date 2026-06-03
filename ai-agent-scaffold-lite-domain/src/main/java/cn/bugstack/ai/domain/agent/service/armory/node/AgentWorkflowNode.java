@@ -26,6 +26,8 @@ public class AgentWorkflowNode extends AbstractArmorySupport {
     @Resource
     private SequentialAgentNode sequentialAgentNode;
 
+    @Resource
+    private RunnerNode runnerNode;
 
     /**
      * 获得主要工作流编排装配节点
@@ -38,7 +40,8 @@ public class AgentWorkflowNode extends AbstractArmorySupport {
         List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = aiAgentConfigTableVO.getModule().getAgentWorkflows();
 
         if(agentWorkflows ==null || agentWorkflows.isEmpty()){
-            throw new RuntimeException("agentWorkflow is null");
+            //为空流转到运行节点
+            return router(requestParameter, dynamicContext);
         }
 
         dynamicContext.setAgentWorkflows(agentWorkflows);
@@ -53,6 +56,10 @@ public class AgentWorkflowNode extends AbstractArmorySupport {
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity armoryCommandEntity, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
         List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = dynamicContext.getAgentWorkflows();
+        if(agentWorkflows == null || agentWorkflows.isEmpty()){
+            return runnerNode;
+        }
+
         AiAgentConfigTableVO.Module.AgentWorkflow agentWorkflow = agentWorkflows.get(0);
 
         String type = agentWorkflow.getType();

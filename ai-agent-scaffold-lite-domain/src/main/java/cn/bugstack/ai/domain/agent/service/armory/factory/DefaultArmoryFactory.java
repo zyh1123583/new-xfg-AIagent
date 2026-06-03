@@ -55,11 +55,6 @@ public class DefaultArmoryFactory {
         private ChatModel chatModel;
 
         /**
-         *暂时设置sequentialAgent为工作流
-         */
-
-        private SequentialAgent sequentialAgent;
-        /**
          * 智能体配置组
          */
         //HashMap 存储agent名和agent对象，以及agent工作流名和agent工作流对象

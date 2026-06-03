@@ -38,10 +38,10 @@ public class SequentialAgentNode extends AbstractArmorySupport {
 
         dynamicContext.getAgentGroup().put(agentWorkflow.getName(), sequentialAgent);
 
+        //注册到bean对象中
         registerBean(agentWorkflow.getName(),SequentialAgent.class,sequentialAgent);
 
-        //设置到上下文对象中
-        dynamicContext.setSequentialAgent(sequentialAgent);
+
 
 
         return router(requestParameter, dynamicContext);
