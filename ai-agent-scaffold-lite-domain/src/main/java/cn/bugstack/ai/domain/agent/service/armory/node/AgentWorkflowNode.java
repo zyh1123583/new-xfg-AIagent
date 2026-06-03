@@ -39,12 +39,18 @@ public class AgentWorkflowNode extends AbstractArmorySupport {
         AiAgentConfigTableVO aiAgentConfigTableVO = requestParameter.getAiAgentConfigTableVO();
         List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = aiAgentConfigTableVO.getModule().getAgentWorkflows();
 
-        if(agentWorkflows ==null || agentWorkflows.isEmpty()){
+        if(agentWorkflows ==null || agentWorkflows.isEmpty()
+                || dynamicContext.getCurrentStepIndex() >= agentWorkflows.size()){
+            //设置结果值为空
+            dynamicContext.setCurrentAgentWorkflow(null);
             //为空流转到运行节点
             return router(requestParameter, dynamicContext);
         }
 
-        dynamicContext.setAgentWorkflows(agentWorkflows);
+        dynamicContext.setCurrentAgentWorkflow(agentWorkflows.get(dynamicContext.getCurrentStepIndex()));
+
+        //步骤值增加
+        dynamicContext.addCurrentStepIndex();
 
 
         return router(requestParameter, dynamicContext);
@@ -55,14 +61,14 @@ public class AgentWorkflowNode extends AbstractArmorySupport {
      */
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity armoryCommandEntity, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
-        List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = dynamicContext.getAgentWorkflows();
-        if(agentWorkflows == null || agentWorkflows.isEmpty()){
+
+        AiAgentConfigTableVO.Module.AgentWorkflow currentAgentWorkflow = dynamicContext.getCurrentAgentWorkflow();
+
+        if(currentAgentWorkflow == null){
             return runnerNode;
         }
 
-        AiAgentConfigTableVO.Module.AgentWorkflow agentWorkflow = agentWorkflows.get(0);
-
-        String type = agentWorkflow.getType();
+        String type = currentAgentWorkflow.getType();
         AgentTypeEnum agentTypeEnum = AgentTypeEnum.formType(type);
 
         if(agentTypeEnum == null){
@@ -75,7 +81,7 @@ public class AgentWorkflowNode extends AbstractArmorySupport {
             case "loopAgentNode" -> loopAgentNode;
             case "parallelAgentNode" -> parallelAgentNode;
             case "sequentialAgentNode" -> sequentialAgentNode;
-            default -> null;
+            default -> runnerNode;
         };
     }
 }

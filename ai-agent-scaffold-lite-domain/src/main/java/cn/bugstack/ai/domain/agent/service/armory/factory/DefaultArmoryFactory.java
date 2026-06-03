@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * 默认的装配工厂
@@ -61,8 +62,14 @@ public class DefaultArmoryFactory {
         //名称要全局唯一，避免agent和agent工作流名称重复
         private Map<String, BaseAgent> agentGroup = new HashMap<>();
 
-        //多个agent工作流构建，为agent工作流提供服务
-        private List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = new ArrayList<>();
+//        //多个agent工作流构建，为agent工作流提供服务
+//        private List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = new ArrayList<>();
+
+        //线程安全计数器
+        private AtomicInteger currentStepIndex = new AtomicInteger(0);
+
+        //当前正在装配的工作流配置对象
+        private AiAgentConfigTableVO.Module.AgentWorkflow currentAgentWorkflow;
 
         private Map<String, Object> dataObjects = new HashMap<>();
 
@@ -86,6 +93,14 @@ public class DefaultArmoryFactory {
                 }
             }
             return agents;
+        }
+
+        public void addCurrentStepIndex(){
+            currentStepIndex.incrementAndGet(); //当前workflow处理完成，索引加一
+        }
+
+        public int getCurrentStepIndex(){
+            return currentStepIndex.get();   //获得当前workflow索引值
         }
 
     }

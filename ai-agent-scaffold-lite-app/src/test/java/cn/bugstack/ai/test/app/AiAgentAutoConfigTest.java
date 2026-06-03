@@ -47,6 +47,27 @@ public class AiAgentAutoConfigTest {
         log.info("输出结果：{}", outputs);
         new CountDownLatch(1).await();
     }
+    @Test
+    public void test_Agent_02() throws InterruptedException {
+        AiAgentRegisterVO aiAgentRegisterVO = applicationContext.getBean("100002", AiAgentRegisterVO.class);
+        String appName = aiAgentRegisterVO.getAppName();
+        //获得智能体运行器，
+        InMemoryRunner runner = aiAgentRegisterVO.getRunner();
+        //创建会话
+        Session session = runner.sessionService()
+                .createSession(appName, "xiaofuge")
+                .blockingGet();//阻塞等待会话创建完成
+
+        Content content = Content.fromParts(Part.fromText("你具备哪些能力？"));
+        //执行智能体，返回事件流
+        Flowable<Event> events = runner.runAsync("xiaofuge", session.id(), content);
+
+        List<String> outputs = new ArrayList<>();
+        events.blockingForEach(event -> outputs.add(event.stringifyContent()));
+
+        log.info("输出结果：{}", outputs);
+        new CountDownLatch(1).await();
+    }
 
     @Test
     public void test_Agent_03() throws InterruptedException {

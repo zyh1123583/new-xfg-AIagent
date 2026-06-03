@@ -24,31 +24,28 @@ public class SequentialAgentNode extends AbstractArmorySupport {
     protected AiAgentRegisterVO doApply(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
         log.info("Ai Agent 装配操作 - SequentialAgentNode");
 
-        List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = dynamicContext.getAgentWorkflows();
-        AiAgentConfigTableVO.Module.AgentWorkflow agentWorkflow = agentWorkflows.remove(0);
-
-        List<BaseAgent> subAgents = dynamicContext.queryAgentList(agentWorkflow.getSubAgents());
+        AiAgentConfigTableVO.Module.AgentWorkflow currentAgentWorkflow = dynamicContext.getCurrentAgentWorkflow();
+        List<String> subAgentNames = currentAgentWorkflow.getSubAgents();
+        //通过agent名获得对应的agent智能体
+        List<BaseAgent> subAgents = dynamicContext.queryAgentList(subAgentNames);
 
         SequentialAgent sequentialAgent =
                 SequentialAgent.builder()
-                        .name(agentWorkflow.getName())
-                        .description(agentWorkflow.getDescription())
+                        .name(currentAgentWorkflow.getName())
+                        .description(currentAgentWorkflow.getDescription())
                         .subAgents(subAgents)
                         .build();
 
-        dynamicContext.getAgentGroup().put(agentWorkflow.getName(), sequentialAgent);
+        dynamicContext.getAgentGroup().put(currentAgentWorkflow.getName(), sequentialAgent);
 
         //注册到bean对象中
-        registerBean(agentWorkflow.getName(),SequentialAgent.class,sequentialAgent);
-
-
-
+        registerBean(currentAgentWorkflow.getName(),SequentialAgent.class,sequentialAgent);
 
         return router(requestParameter, dynamicContext);
     }
 
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity armoryCommandEntity, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
-        return runnerNode;
+        return getBean("agentWorkflowNode");
     }
 }
