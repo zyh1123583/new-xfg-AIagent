@@ -80,7 +80,7 @@ public class AiAgentAutoConfigTest {
                 .createSession(appName, "xiaofuge")
                 .blockingGet();//阻塞等待会话创建完成
 
-        Content content = Content.fromParts(Part.fromText("给我一份学习计划"));
+        Content content = Content.fromParts(Part.fromText("把yzh转化为大写"));
         //执行智能体，返回事件流
         Flowable<Event> events = runner.runAsync("xiaofuge", session.id(), content);
 
