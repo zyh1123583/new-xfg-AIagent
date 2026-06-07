@@ -1,8 +1,8 @@
-package cn.bugstack.ai.domain.agent.service.armory.mcp.client.impl;
+package cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.impl;
 
 
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentConfigTableVO;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.ToolMCPCreateService;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.ToolMCPCreateService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.modelcontextprotocol.client.McpClient;
 import io.modelcontextprotocol.client.McpSyncClient;

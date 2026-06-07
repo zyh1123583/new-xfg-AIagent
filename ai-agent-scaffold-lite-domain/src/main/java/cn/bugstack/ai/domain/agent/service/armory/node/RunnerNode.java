@@ -1,5 +1,6 @@
 package cn.bugstack.ai.domain.agent.service.armory.node;
 
+import autovalue.shaded.com.google.common.collect.ImmutableList;
 import cn.bugstack.ai.domain.agent.model.entity.ArmoryCommandEntity;
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentConfigTableVO;
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentRegisterVO;
@@ -10,10 +11,14 @@ import cn.bugstack.ai.types.exception.AppException;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
 import com.google.adk.agents.BaseAgent;
 import com.google.adk.agents.SequentialAgent;
+import com.google.adk.plugins.BasePlugin;
 import com.google.adk.runner.InMemoryRunner;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -60,7 +65,21 @@ public class RunnerNode extends AbstractArmorySupport {
         }
         BaseAgent baseAgent = dynamicContext.getAgentGroup().get(runnerConfig.getAgentName());
 
-        InMemoryRunner runner = new InMemoryRunner(baseAgent,appName);
+        //扩展为运行体扩展Plugin插件能力
+        List<String> pluginNameList = runnerConfig.getPluginNameList();
+        List<BasePlugin> plugins;
+        if(null != pluginNameList && pluginNameList.size() > 0){
+            plugins = new ArrayList<>();
+            for (String pluginName : pluginNameList) {
+                //获得注册的Bean plugin对象方法
+                BasePlugin plugin = getBean(pluginName);
+                plugins.add(plugin);
+            }
+        }else{
+            plugins = ImmutableList.of();
+        }
+
+        InMemoryRunner runner = new InMemoryRunner(baseAgent,appName,plugins);
         return runner;
     }
 

@@ -5,21 +5,11 @@ import cn.bugstack.ai.domain.agent.model.valobj.AiAgentConfigTableVO;
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentRegisterVO;
 import cn.bugstack.ai.domain.agent.service.armory.AbstractArmorySupport;
 import cn.bugstack.ai.domain.agent.service.armory.factory.DefaultArmoryFactory;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.ToolMCPCreateService;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.factory.DefaultMcpClientFactory;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.ToolMCPCreateService;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.factory.DefaultMcpClientFactory;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.modelcontextprotocol.client.McpClient;
-import io.modelcontextprotocol.client.McpSyncClient;
-import io.modelcontextprotocol.client.transport.HttpClientSseClientTransport;
-import io.modelcontextprotocol.client.transport.ServerParameters;
-import io.modelcontextprotocol.client.transport.StdioClientTransport;
-import io.modelcontextprotocol.json.jackson.JacksonMcpJsonMapper;
-import io.modelcontextprotocol.spec.McpSchema;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.openai.api.OpenAiApi;
@@ -27,8 +17,6 @@ import org.springframework.ai.tool.ToolCallback;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.net.URL;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -60,7 +48,9 @@ public class ChatModelNode extends AbstractArmorySupport {
         //构建MCP服务（工厂）
         List<ToolCallback> toolCallbackList = new ArrayList<>();
         for(AiAgentConfigTableVO.Module.ChatModel.ToolMcp toolMcp : toolMcpList){
+            //获取创建MCP服务
             ToolMCPCreateService toolMcpCreateService = defaultMcpClientFactory.getToolMcpCreateService(toolMcp);
+            //// 根据工具类型从 Stdio MCP、SSE MCP 或本地 Spring Bean 中构建大模型可调用的 ToolCallback
             ToolCallback[] toolCallbacks = toolMcpCreateService.buildToolCallback(toolMcp);
             toolCallbackList.addAll(List.of(toolCallbacks));
         }

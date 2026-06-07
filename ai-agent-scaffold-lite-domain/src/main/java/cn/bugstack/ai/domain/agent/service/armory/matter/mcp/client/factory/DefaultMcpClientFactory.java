@@ -1,11 +1,10 @@
-package cn.bugstack.ai.domain.agent.service.armory.mcp.client.factory;
+package cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.factory;
 
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentConfigTableVO;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.ToolMCPCreateService;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.impl.LocalToolMCPCreateService;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.impl.SSEToolMCPCreateService;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.client.impl.StdioToolMCPCreateService;
-import cn.bugstack.ai.domain.agent.service.armory.mcp.server.MyTestMcpService;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.impl.LocalToolMCPCreateService;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.impl.StdioToolMCPCreateService;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.ToolMCPCreateService;
+import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.impl.SSEToolMCPCreateService;
 import cn.bugstack.ai.types.enums.ResponseCode;
 import cn.bugstack.ai.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
