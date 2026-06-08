@@ -10,11 +10,14 @@ import io.reactivex.rxjava3.core.Flowable;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.util.MimeTypeUtils;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -27,6 +30,8 @@ public class AiAgentAutoConfigTest {
     @Resource
     private ApplicationContext applicationContext;
 
+    @Value("classpath:yang.png")
+    private org.springframework.core.io.Resource resource;
     @Test
     public void test_Agent() throws InterruptedException {
         AiAgentRegisterVO aiAgentRegisterVO = applicationContext.getBean("100001", AiAgentRegisterVO.class);
@@ -70,7 +75,7 @@ public class AiAgentAutoConfigTest {
     }
 
     @Test
-    public void test_Agent_03() throws InterruptedException {
+    public void test_Agent_03() throws InterruptedException, IOException {
         AiAgentRegisterVO aiAgentRegisterVO = applicationContext.getBean("100003", AiAgentRegisterVO.class);
         String appName = aiAgentRegisterVO.getAppName();
         //获得智能体运行器，
@@ -80,7 +85,9 @@ public class AiAgentAutoConfigTest {
                 .createSession(appName, "xiaofuge")
                 .blockingGet();//阻塞等待会话创建完成
 
-        Content content = Content.fromParts(Part.fromText("把yzh转化为大写"));
+        Content content = Content.fromParts(
+                Part.fromText("请描述这张图片的主要内容"),
+                Part.fromBytes(resource.getContentAsByteArray(), MimeTypeUtils.IMAGE_PNG_VALUE));
         //执行智能体，返回事件流
         Flowable<Event> events = runner.runAsync("xiaofuge", session.id(), content);
 
