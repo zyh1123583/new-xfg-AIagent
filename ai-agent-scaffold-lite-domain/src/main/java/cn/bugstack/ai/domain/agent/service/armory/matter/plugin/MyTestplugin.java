@@ -36,10 +36,12 @@ public class MyTestplugin extends BasePlugin {
         return super.beforeAgentCallback(agent, callbackContext);
     }
 
+
+
     @Override
-    public Maybe<LlmResponse> beforeModelCallback(CallbackContext callbackContext, LlmRequest llmRequest) {
-        Optional<String> model = llmRequest.model();
+    public Maybe<LlmResponse> beforeModelCallback(CallbackContext callbackContext, LlmRequest.Builder llmRequestBuilder) {
+        Optional<String> model = llmRequestBuilder.build().model();
         log.info("模型名称{}",model.orElse(""));
-        return super.beforeModelCallback(callbackContext, llmRequest);
+        return super.beforeModelCallback(callbackContext, llmRequestBuilder);
     }
 }
