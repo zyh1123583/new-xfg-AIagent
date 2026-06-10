@@ -52,12 +52,16 @@ public class SequentialAgentTest {
                         .build();
 
         // Create an InMemoryRunner
+        //为agent创建一个运行器
         InMemoryRunner runner = new InMemoryRunner(codePipelineAgent, APP_NAME);
         // InMemoryRunner automatically creates a session service. Create a session using the service
+        //创建会话
         Session session = runner.sessionService().createSession(APP_NAME, USER_ID).blockingGet();
+       //构建标准消息结构
         Content userMessage = Content.fromParts(Part.fromText("Write a Java function to calculate the factorial of a number."));
 
         // Run the agent
+        //发起异步调用，即一个 RxJava 响应式事件流，事件会随着 Agent 执行过程逐步产生。
         Flowable<Event> eventStream = runner.runAsync(USER_ID, session.id(), userMessage);
 
         // Stream event response
