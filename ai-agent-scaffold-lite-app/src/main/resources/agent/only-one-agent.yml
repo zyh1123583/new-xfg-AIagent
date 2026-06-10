@@ -11,17 +11,19 @@ ai:
           module:
             ai-api:
               base-url: https://dashscope.aliyuncs.com/compatible-mode
-              api-key: sk-d90739cb32ac40088108cc1453b8af14
+              api-key: sk-9ff953cbba974738ac4df996dc6a1497
             #              completions-path: v1/chat/completions
             #              embeddings-path: v1/embeddings
             chat-model:
-              model: qwen3.7-max
+              model: qwen3.7-plus
               tool-mcp-list:
                 - sse:
                     name: baidu-search
                     base-uri: http://appbuilder.baidu.com/v2/ai_search/mcp/
-                    sse-endpoint: sse?api_key=bce-v3/ALTAK-Q1UIHB731LXbcQCwjDVAZ/73726fa9b74dffb59258dd898193d6ef778b2695
+                    sse-endpoint: sse?api_key=bce-v3/ALTAK-IEQY43FQP6i2IAFsMvW1z/4cd899cd215a9bf3b947c0ea047191b2337622db
                     request-timeout: 500000
+                - local:
+                    name: myToolCallbackProvider
             agents:
               - name: onlyAgent
                 description: yzh项目学习计划.
@@ -29,3 +31,6 @@ ai:
                   通过百度检索小傅哥编程实战项目，并根据检索内容，针对初学用户给出学习计划.
             runner:
               agent-name: onlyAgent
+              plugin-name-list:
+                - MyTestPlugin
+                - myTestPlugin
