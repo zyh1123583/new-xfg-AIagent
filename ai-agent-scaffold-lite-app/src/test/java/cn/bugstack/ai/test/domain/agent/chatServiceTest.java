@@ -28,7 +28,7 @@ public class chatServiceTest {
 
     @Test
     public void test_handleMessage_01() {
-        List<String> messages = chatService.handleMessage("100003", "yangzihao", "你具备哪些能力");
+        List<String> messages = chatService.handleMessage("100003", "yangzihao", "基于skill解答，电脑性能优化");
         log.info("【测试结果】{}", Json.toJson(messages));
     }
 
@@ -42,7 +42,7 @@ public class chatServiceTest {
                 .agentId(agentId)
                 .userId(userId)
                 .sessionId(sessionId)
-                .texts(List.of(new ChatCommandEntity.Content.Text("请识别这个图片，描述一下这个大帅哥")))
+                .texts(List.of(new ChatCommandEntity.Content.Text("识别这张图片")))
                 .files(List.of())
                 .inlineDatas(List.of(new ChatCommandEntity.Content.InlineData
                         (imageResource.getContentAsByteArray(), MimeTypeUtils.IMAGE_PNG_VALUE)))

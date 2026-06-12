@@ -7,6 +7,7 @@ import cn.bugstack.ai.domain.agent.service.armory.AbstractArmorySupport;
 import cn.bugstack.ai.domain.agent.service.armory.factory.DefaultArmoryFactory;
 import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.ToolMCPCreateService;
 import cn.bugstack.ai.domain.agent.service.armory.matter.mcp.client.factory.DefaultMcpClientFactory;
+import cn.bugstack.ai.domain.agent.service.armory.matter.skills.ToolSkillsCreateService;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
@@ -30,6 +31,8 @@ public class ChatModelNode extends AbstractArmorySupport {
 
     @Resource
     private DefaultMcpClientFactory defaultMcpClientFactory;
+    @Resource
+    private ToolSkillsCreateService toolSkillsCreate;
 
     @Override
     protected AiAgentRegisterVO doApply(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
@@ -45,14 +48,28 @@ public class ChatModelNode extends AbstractArmorySupport {
         AiAgentConfigTableVO.Module.ChatModel chatModelConfig = aiAgentConfigTableVO.getModule().getChatModel();
 
         List<AiAgentConfigTableVO.Module.ChatModel.ToolMcp> toolMcpList = chatModelConfig.getToolMcpList();
+        List<AiAgentConfigTableVO.Module.ChatModel.ToolSkills> toolSkillsList = chatModelConfig.getToolSkillsList();
+
+
         //构建MCP服务（工厂）
         List<ToolCallback> toolCallbackList = new ArrayList<>();
-        for(AiAgentConfigTableVO.Module.ChatModel.ToolMcp toolMcp : toolMcpList){
-            //获取创建MCP服务
-            ToolMCPCreateService toolMcpCreateService = defaultMcpClientFactory.getToolMcpCreateService(toolMcp);
-            //// 根据工具类型从 Stdio MCP、SSE MCP 或本地 Spring Bean 中构建大模型可调用的 ToolCallback
-            ToolCallback[] toolCallbacks = toolMcpCreateService.buildToolCallback(toolMcp);
-            toolCallbackList.addAll(List.of(toolCallbacks));
+
+        if(null != toolMcpList && !toolMcpList.isEmpty()){
+            for(AiAgentConfigTableVO.Module.ChatModel.ToolMcp toolMcp : toolMcpList){
+                //获取创建MCP服务
+                ToolMCPCreateService toolMcpCreateService = defaultMcpClientFactory.getToolMcpCreateService(toolMcp);
+                //// 根据工具类型从 Stdio MCP、SSE MCP 或本地 Spring Bean 中构建大模型可调用的 ToolCallback
+                ToolCallback[] toolCallbacks = toolMcpCreateService.buildToolCallback(toolMcp);
+                toolCallbackList.addAll(List.of(toolCallbacks));
+            }
+        }
+
+        //构建Skill工具
+        if(null != toolSkillsList && !toolSkillsList.isEmpty()){
+            for(AiAgentConfigTableVO.Module.ChatModel.ToolSkills toolSkills : toolSkillsList){
+                ToolCallback[] toolCallbacks = toolSkillsCreate.buildToolCallback(toolSkills);
+                toolCallbackList.addAll(List.of(toolCallbacks));
+            }
         }
 
         ChatModel chatModel = OpenAiChatModel.builder()

@@ -30,6 +30,12 @@
             <groupId>com.google.adk</groupId>
             <artifactId>google-adk-spring-ai</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>org.springaicommunity</groupId>
+            <artifactId>spring-ai-agent-utils</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

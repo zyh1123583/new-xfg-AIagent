@@ -78,6 +78,7 @@ public class AiAgentConfigTableVO {
             private String model;
             private List<ToolMcp> toolMcpList;
 
+            private List<ToolSkills> toolSkillsList;
             @Data
             public static class ToolMcp {
 
@@ -117,6 +118,14 @@ public class AiAgentConfigTableVO {
 
                 }
 
+            }
+
+            @Data
+            public static class ToolSkills{
+                //resource
+                private String type = "directory";
+
+                private String path;
             }
         }
 
